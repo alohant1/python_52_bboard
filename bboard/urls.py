@@ -5,7 +5,7 @@ from django.views.generic import CreateView
 from bboard.models import Bb
 from bboard.views import (index, BbDetailView,
                           BbCreateView, BbRubricBbsView, BbUpdateView,
-                          BbDeleteView, CreateRub, rubrics, bbs, )
+                          BbDeleteView, CreateRub, rubrics, bbs, search, )
 
 app_name = 'bboard'
 
@@ -28,4 +28,6 @@ urlpatterns = [
     path('accounts/logout/', LogoutView.as_view(next_page='bboard:index'), name='logout'),
 
     path('', index, name='index'),
+
+    path('search/', search, name='search'),
 ]
