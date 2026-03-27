@@ -1,5 +1,5 @@
 
-from django.contrib.auth.models import User
+from django.contrib.auth.models import User, AbstractUser
 from django.contrib.contenttypes.fields import GenericForeignKey, GenericRelation
 from django.contrib.contenttypes.models import ContentType
 from django.core import validators
@@ -40,7 +40,7 @@ class AppUser(models.Model):
     )
 
     def __str__(self):
-        return f'{self.user.username}'
+        return f'{self.user}'
 
 
 class Spare(models.Model):
@@ -125,3 +125,18 @@ class Whatever(models.Model):
     machine = models.ForeignKey('Machine', on_delete=models.PROTECT, verbose_name='Machine')
     funny_words = models.CharField(max_length=60, verbose_name='Слова')
     unfunny_words = models.CharField(max_length=60, verbose_name='Неинтересные слова')
+
+
+class Profile(models.Model):
+    phone = models.CharField(max_length=20)
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+
+
+# class AdvUser(AbstractUser):
+#     phone = models.CharField(max_length=20)
+#
+# class AdvUser(AbstractUser):
+#     phone = models.CharField(max_length=20)
+#
+#     class Meta:
+#         proxy = True
