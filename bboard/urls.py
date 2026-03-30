@@ -7,7 +7,8 @@ from django.conf import settings
 from bboard.models import Bb
 from bboard.views import (index, BbDetailView,
                           BbCreateView, BbRubricBbsView, BbUpdateView,
-                          BbDeleteView, CreateRub, rubrics, bbs, search, )
+                          BbDeleteView, CreateRub, rubrics, bbs, search, api_rubrics,
+                          api_rubrics_detail,)
 
 app_name = 'bboard'
 
@@ -15,6 +16,10 @@ app_name = 'bboard'
 
 
 urlpatterns = [
+    path('api/v1/rubrics/<int:pk>', api_rubrics_detail),
+    path('api/v1/rubrics/', api_rubrics),
+
+
     path('add/', BbCreateView.as_view(), name='add'),
     path('rubrics/', rubrics, name='rubrics'),
     path('bbs/<int:rubric_id>', bbs, name='bbs'),

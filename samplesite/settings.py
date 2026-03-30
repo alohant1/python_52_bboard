@@ -44,6 +44,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'rest_framework',
+    'corsheaders',
 
     'bboard',
     'captcha',
@@ -61,6 +63,8 @@ MIDDLEWARE = [
 
     'django.middleware.cache.UpdateCacheMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.cache.FetchFromCacheMiddleware',
 
@@ -287,3 +291,11 @@ CACHES = {
 
 CACHE_MIDDLEWARE_SECONDS = 60
 
+CORS_ORIGIN_ALLOW_ALL = True
+# CORS_ALLOWED_ORIGINS = [
+#     'http://www.bboard.kz',
+# ]
+CORS_ALLOW_METHODS = [
+    'GET',
+    'POST'
+]
