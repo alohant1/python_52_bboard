@@ -66,7 +66,7 @@ MIDDLEWARE = [
 
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
-    'django.middleware.cache.FetchFromCacheMiddleware',
+    # 'django.middleware.cache.FetchFromCacheMiddleware',
 
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -267,35 +267,31 @@ EMAIL_FILE_PATH = BASE_DIR / 'email'
 
 DEFAULT_FROM_EMAIL = 'webmaster@localhost' # по умолчанию
 
-CACHES = {
-    'default': {
-        'BACKEND': 'django.core.cache.backends.db.DatabaseCache',
-        # 'BACKEND': 'django.core.cache.backends.filebased.FileBasedCache',
-        # 'BACKEND': 'django.core.cache.backends.memcached.MemcachedCache',
-        # 'BACKEND': 'django.core.cache.backends.dummy.DummyCache',
-        # 'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
-
-        'LOCATION': 'cache1',
-        'TIMEOUT': 60,
-        'OPTIONS': {
-            'MAX_ENTRIES': 200,
-        },
+# CACHES = {
+#     'default': {
+#         'BACKEND': 'django.core.cache.backends.db.DatabaseCache',
+#         # 'BACKEND': 'django.core.cache.backends.filebased.FileBasedCache',
+#         # 'BACKEND': 'django.core.cache.backends.memcached.MemcachedCache',
+#         # 'BACKEND': 'django.core.cache.backends.dummy.DummyCache',
+#         # 'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+#
+#         'LOCATION': 'cache1',
+#         'TIMEOUT': 60,
+#         'OPTIONS': {
+#             'MAX_ENTRIES': 200,
+#         },
         # 'VERSION': 1,
-    },
+    # },
     # 'special': {
     #     'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
     #
     #     'LOCATION': 'cache2',
     # }
-}
+# }
 
-CACHE_MIDDLEWARE_SECONDS = 60
+# CACHE_MIDDLEWARE_SECONDS = 1
 
 CORS_ORIGIN_ALLOW_ALL = True
 # CORS_ALLOWED_ORIGINS = [
 #     'http://www.bboard.kz',
 # ]
-CORS_ALLOW_METHODS = [
-    'GET',
-    'POST'
-]

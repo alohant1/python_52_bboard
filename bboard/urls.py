@@ -16,7 +16,7 @@ app_name = 'bboard'
 
 
 urlpatterns = [
-    path('api/v1/rubrics/<int:pk>', api_rubrics_detail),
+    path('api/v1/rubrics/<int:pk>/', api_rubrics_detail),
     path('api/v1/rubrics/', api_rubrics),
 
 
