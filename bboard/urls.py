@@ -1,23 +1,30 @@
 from django.contrib.auth.views import LoginView, LogoutView
-from django.urls import path, re_path
+from django.urls import path, re_path, include
 from django.views.decorators.cache import cache_page
 from django.views.generic import CreateView
 from django.conf.urls.static import static
 from django.conf import settings
+from rest_framework.routers import DefaultRouter
+
 from bboard.models import Bb
 from bboard.views import (index, BbDetailView,
                           BbCreateView, BbRubricBbsView, BbUpdateView,
                           BbDeleteView, CreateRub, rubrics, bbs, search, api_rubrics,
-                          api_rubrics_detail,)
+                          api_rubrics_detail, APIRubrics, APIRubricDetail,
+                          APIRubricViewSet,)
 
 app_name = 'bboard'
 
-
-
+router = DefaultRouter()
+router.register('rubrics', APIRubricViewSet)
 
 urlpatterns = [
-    path('api/v1/rubrics/<int:pk>/', api_rubrics_detail),
-    path('api/v1/rubrics/', api_rubrics),
+    # path('api/v1/rubrics/<int:pk>/', api_rubrics_detail),
+    # path('api/v1/rubrics/', api_rubrics),
+    #
+    # path('api/v1/rubrics/<int:pk>/', APIRubricDetail.as_view()),
+    # path('api/v1/rubrics/', APIRubrics.as_view()),
+    path('api/v1/', include(router.urls)),
 
 
     path('add/', BbCreateView.as_view(), name='add'),

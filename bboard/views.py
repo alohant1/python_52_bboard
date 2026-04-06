@@ -1,3 +1,5 @@
+from typing import ReadOnly
+
 from django.contrib.auth.decorators import login_required, user_passes_test, permission_required
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin, PermissionRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
@@ -18,9 +20,15 @@ from django.views.generic.detail import  DetailView
 from django.views.generic.list import ListView
 from django.views.decorators.http import require_GET, require_POST, require_safe, require_http_methods
 from django.contrib import messages
-from rest_framework.decorators import api_view
+
+
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework import status
+from rest_framework.views import APIView
+from rest_framework import generics
+from rest_framework.viewsets import ModelViewSet, ReadOnlyModelViewSet
 
 from bboard.forms import BbForm, RubForm, RubricFormSet, SearchForm
 from bboard.models import Bb, Rubric
@@ -252,7 +260,6 @@ def api_rubrics(request):
     if request.method == 'GET':
         rubrics = Rubric.objects.all()
         serializer = RubricSerializer(rubrics, many=True)
-        # return JsonResponse(serializer.data, safe=False)
         return Response(serializer.data)
     elif request.method == 'POST':
         serializer = RubricSerializer(data=request.data)
@@ -265,6 +272,7 @@ def api_rubrics(request):
     return None
 
 @api_view(['GET', 'PUT', 'PATCH', 'DELETE'])
+@permission_classes((IsAuthenticated,))
 def api_rubrics_detail(request, pk):
     rubric = Rubric.objects.get(pk=pk)
     if request.method == 'GET':
@@ -281,3 +289,39 @@ def api_rubrics_detail(request, pk):
         rubric.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
     return None
+
+
+# class APIRubrics(APIView):
+#     def get(self, request):
+#         rubrics = Rubric.objects.all()
+#         serializer = RubricSerializer(rubrics, many=True)
+#         return Response(serializer.data)
+#
+#     def post(self, request):
+#         serializer = RubricSerializer(data=request.data)
+#         if serializer.is_valid():
+#             serializer.save()
+#             return Response(serializer.data,
+#                             status=status.HTTP_201_CREATED)
+#         return Response(serializer.errors,
+#                         status=status.HTTP_400_BAD_REQUEST)
+
+class APIRubrics(generics.ListCreateAPIView):
+    queryset = Rubric.objects.all()
+    serializer_class = RubricSerializer
+
+
+class APIRubricDetail(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Rubric.objects.all()
+    serializer_class = RubricSerializer
+
+
+# class APIRubricViewSet(ModelViewSet):
+#     queryset = Rubric.objects.all()
+#     serializer_class = RubricSerializer
+
+
+class APIRubricViewSet(ReadOnlyModelViewSet):
+    queryset = Rubric.objects.all()
+    serializer_class = RubricSerializer
+    permission_classes = (IsAuthenticated,)
