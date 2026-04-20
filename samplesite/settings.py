@@ -31,9 +31,9 @@ environ.Env.read_env()
 SECRET_KEY = "django-insecure-5fs#605)4sjp$@3@$1-12@^d@00d1t=y^a2bxh$z)lh3+d=!uq"
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -109,25 +109,25 @@ WSGI_APPLICATION = 'samplesite.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-        # 'ATOMIC_REQUEST': False,
-        # 'AUTOCOMMIT': True,
-    }
-}
-
 # DATABASES = {
-#     "default": {
-#         "ENGINE": "django.db.backends.postgresql",
-#         "NAME": "postgres",
-#         "USER": "postgres",
-#         "PASSWORD": "1234",
-#         "HOST": "127.0.0.1",
-#         "PORT": "5432",
+#     'default': {
+#         'ENGINE': 'django.db.backends.sqlite3',
+#         'NAME': BASE_DIR / 'db.sqlite3',
+#         # 'ATOMIC_REQUEST': False,
+#         # 'AUTOCOMMIT': True,
 #     }
 # }
+
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": "postgres",
+        "USER": "postgres",
+        "PASSWORD": "1234",
+        "HOST": "127.0.0.1",
+        "PORT": "5432",
+    }
+}
 
 
 # Password validation
@@ -232,22 +232,7 @@ THUMBNAIL_MEDIA_ROOT = ''
 THUMBNAIL_MEDIA_URL = '/thumbs/'
 THUMBNAIL_BASEDIR = 'thumbs'
 
-# SESSION_ENGINE = 'django.contrib.session.backends.db'
-# SESSION_ENGINE = 'django.contrib.session.backends.file'
-# SESSION_ENGINE = 'django.contrib.session.backends.cache'
-# SESSION_ENGINE = 'django.contrib.session.backends.cache_db'
-# SESSION_ENGINE = 'django.contrib.session.backends.signed_cookies'
 
-# MESSAGES
-# MESSAGE_STORAGE = 'django.contrib.messages.storage.cookie.CookieStorage'
-# MESSAGE_STORAGE = 'django.contrib.messages.storage.session.SessionStorage'
-# MESSAGE_STORAGE = 'django.contrib.messages.storage.fallback.FallbackStorage' # по умолчанию
-
-# MESSAGE_LEVEL = 20
-
-
-# Email
-# EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
 EMAIL_HOST = 'localhost' # по умолчанию
 EMAIL_PORT = 25
 EMAIL_HOST_USER = ''
@@ -262,35 +247,9 @@ EMAIL_TIMEOUT = None
 EMAIL_BACKEND = "django.core.mail.backends.filebased.EmailBackend"
 EMAIL_FILE_PATH = BASE_DIR / 'email'
 
-# EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
-# EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
-# EMAIL_BACKEND = "django.core.mail.backends.dummy.EmailBackend"
 
 DEFAULT_FROM_EMAIL = 'webmaster@localhost' # по умолчанию
 
-# CACHES = {
-#     'default': {
-#         'BACKEND': 'django.core.cache.backends.db.DatabaseCache',
-#         # 'BACKEND': 'django.core.cache.backends.filebased.FileBasedCache',
-#         # 'BACKEND': 'django.core.cache.backends.memcached.MemcachedCache',
-#         # 'BACKEND': 'django.core.cache.backends.dummy.DummyCache',
-#         # 'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
-#
-#         'LOCATION': 'cache1',
-#         'TIMEOUT': 60,
-#         'OPTIONS': {
-#             'MAX_ENTRIES': 200,
-#         },
-        # 'VERSION': 1,
-    # },
-    # 'special': {
-    #     'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
-    #
-    #     'LOCATION': 'cache2',
-    # }
-# }
-
-# CACHE_MIDDLEWARE_SECONDS = 1
 
 CORS_ORIGIN_ALLOW_ALL = True
 # CORS_ALLOWED_ORIGINS = [
@@ -337,17 +296,6 @@ LOGGING = {
             'formatter': 'simple',
             'filters': ['require_debug_true'],
         },
-        # 'file_lesson' : {
-        #     # 'class': 'logging.handlers.RotatingFileHandler',
-        #     'class': 'logging.handlers.TimeRotatingFileHandler',
-        #     'level': 'INFO',
-        #     'filename': BASE_DIR / 'logs/django-site.log',
-        #     # 'max_bytes': 1_048_576,
-        #     'backup_count': 10,
-        #     'when': '0', # '$', 'M', 'H', 'B',
-        #     'interval': 10,
-        #     'utc': True
-        # },
         'file' : {
             'class': 'logging.handlers.RotatingFileHandler',
             'filename': BASE_DIR / 'logs/django-site.log',
@@ -378,3 +326,5 @@ LOGGING = {
         },
     },
 }
+
+
