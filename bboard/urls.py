@@ -11,7 +11,7 @@ from bboard.views import (index, BbDetailView,
                           BbCreateView, BbRubricBbsView, BbUpdateView,
                           BbDeleteView, CreateRub, rubrics, bbs, search, api_rubrics,
                           api_rubrics_detail, APIRubrics, APIRubricDetail,
-                          APIRubricViewSet,)
+                          APIRubricViewSet, by_rubric, )
 
 app_name = 'bboard'
 
@@ -37,6 +37,7 @@ urlpatterns = [
     path('delete/<int:pk>', BbDeleteView.as_view(), name='delete'),
 
     path('<int:rubric_id>/', BbRubricBbsView.as_view(), name='by_rubric'),
+    # path('<int:rubric_id>/', by_rubric, name='by_rubric'),
     # path('detail/<int:pk>/', cache_page(60 * 1)(BbDetailView.as_view()), name='detail'),
     path('detail/<int:pk>/', BbDetailView.as_view(), name='detail'),
     path('accounts/login/', LoginView.as_view(), name='login'),

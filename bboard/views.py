@@ -52,7 +52,9 @@ def index(request):
 
     page = paginator.get_page(page_num)
 
-    context = {'bbs': page.object_list, 'page': page}
+    context = {'bbs': page.object_list,
+               'page': page
+               }
     return render(request, 'index.html', context)
 
 
